@@ -1,0 +1,121 @@
+algorithm,key_size,cryptographic_function,use_case,data_sensitivity,confidentiality_lifetime_years,system_criticality,pqc_compatibility,migration_complexity,days_until_expiry,migration_priority
+RSA-1024,1024,digital_signature,Certificate Authority (CA),Critical,15,Critical,Medium,High,90,Immediate
+RSA-2048,2048,digital_signature,Certificate Authority (CA),Critical,15,Critical,Medium,High,120,Immediate
+RSA-2048,2048,digital_signature,TLS/HTTPS Server Authentication,Critical,10,Critical,High,Medium,-5,Immediate
+ECDSA P-256,256,digital_signature,Enterprise PKI,Critical,12,Critical,Medium,High,45,Immediate
+RSA-2048,2048,digital_signature,Code Signing,Critical,15,Critical,High,Medium,180,Immediate
+RSA-2048,2048,digital_signature,TLS/HTTPS Server Authentication,High,5,High,High,Medium,200,High Priority
+ECDSA P-256,256,digital_signature,VPN / Secure Communication,High,7,High,High,Medium,300,High Priority
+RSA-3072,3072,digital_signature,Document Signing,High,8,High,Medium,Medium,400,High Priority
+X25519,256,key_establishment,TLS/HTTPS Server Authentication,High,5,High,High,Low,250,High Priority
+ECDSA P-384,384,digital_signature,TLS Client Authentication,High,6,High,Medium,High,365,High Priority
+ECDSA P-256,256,digital_signature,IoT Device Identity,Medium,3,Medium,Low,High,700,Planned
+RSA-2048,2048,digital_signature,Email Security / S/MIME,Medium,2,Medium,Medium,Medium,500,Planned
+Ed25519,256,digital_signature,TLS Client Authentication,Low,2,Medium,Medium,Medium,600,Planned
+RSA-4096,4096,digital_signature,Document Signing,Medium,3,Low,Medium,Low,900,Planned
+X25519,256,key_establishment,IoT Device Identity,Low,2,Low,Low,High,800,Planned
+ML-DSA-44,1312,digital_signature,TLS/HTTPS Server Authentication,High,5,High,High,Low,365,Monitor
+ML-DSA-65,1952,digital_signature,Certificate Authority (CA),Critical,15,Critical,High,Low,1800,Monitor
+ML-DSA-87,2592,digital_signature,Code Signing,Critical,10,Critical,High,Low,730,Monitor
+ML-KEM-768,1184,key_establishment,TLS/HTTPS Server Authentication,High,10,High,High,Low,365,Monitor
+ML-KEM-1024,1568,key_establishment,VPN / Secure Communication,Critical,10,Critical,High,Low,365,Monitor
+RSA-1024,1024,digital_signature,Certificate Authority (CA),Critical,16,Critical,Medium,High,105,Immediate
+RSA-2048,2048,digital_signature,Certificate Authority (CA),Critical,16,Critical,Medium,High,135,Immediate
+RSA-2048,2048,digital_signature,TLS/HTTPS Server Authentication,Critical,11,Critical,High,Medium,10,Immediate
+ECDSA P-256,256,digital_signature,Enterprise PKI,Critical,13,Critical,Medium,High,60,Immediate
+RSA-2048,2048,digital_signature,Code Signing,Critical,16,Critical,High,Medium,195,Immediate
+RSA-2048,2048,digital_signature,TLS/HTTPS Server Authentication,High,6,High,High,Medium,215,High Priority
+ECDSA P-256,256,digital_signature,VPN / Secure Communication,High,8,High,High,Medium,315,High Priority
+RSA-3072,3072,digital_signature,Document Signing,High,9,High,Medium,Medium,415,High Priority
+X25519,256,key_establishment,TLS/HTTPS Server Authentication,High,6,High,High,Low,265,High Priority
+ECDSA P-384,384,digital_signature,TLS Client Authentication,High,7,High,Medium,High,380,High Priority
+ECDSA P-256,256,digital_signature,IoT Device Identity,Medium,4,Medium,Low,High,715,Planned
+RSA-2048,2048,digital_signature,Email Security / S/MIME,Medium,3,Medium,Medium,Medium,515,Planned
+Ed25519,256,digital_signature,TLS Client Authentication,Low,3,Medium,Medium,Medium,615,Planned
+RSA-4096,4096,digital_signature,Document Signing,Medium,4,Low,Medium,Low,915,Planned
+X25519,256,key_establishment,IoT Device Identity,Low,3,Low,Low,High,815,Planned
+ML-DSA-44,1312,digital_signature,TLS/HTTPS Server Authentication,High,6,High,High,Low,380,Monitor
+ML-DSA-65,1952,digital_signature,Certificate Authority (CA),Critical,16,Critical,High,Low,1815,Monitor
+ML-DSA-87,2592,digital_signature,Code Signing,Critical,11,Critical,High,Low,745,Monitor
+ML-KEM-768,1184,key_establishment,TLS/HTTPS Server Authentication,High,11,High,High,Low,380,Monitor
+ML-KEM-1024,1568,key_establishment,VPN / Secure Communication,Critical,11,Critical,High,Low,380,Monitor
+RSA-1024,1024,digital_signature,Certificate Authority (CA),Critical,17,Critical,Medium,High,120,Immediate
+RSA-2048,2048,digital_signature,Certificate Authority (CA),Critical,17,Critical,Medium,High,150,Immediate
+RSA-2048,2048,digital_signature,TLS/HTTPS Server Authentication,Critical,12,Critical,High,Medium,25,Immediate
+ECDSA P-256,256,digital_signature,Enterprise PKI,Critical,14,Critical,Medium,High,75,Immediate
+RSA-2048,2048,digital_signature,Code Signing,Critical,17,Critical,High,Medium,210,Immediate
+RSA-2048,2048,digital_signature,TLS/HTTPS Server Authentication,High,7,High,High,Medium,230,High Priority
+ECDSA P-256,256,digital_signature,VPN / Secure Communication,High,9,High,High,Medium,330,High Priority
+RSA-3072,3072,digital_signature,Document Signing,High,10,High,Medium,Medium,430,High Priority
+X25519,256,key_establishment,TLS/HTTPS Server Authentication,High,7,High,High,Low,280,High Priority
+ECDSA P-384,384,digital_signature,TLS Client Authentication,High,8,High,Medium,High,395,High Priority
+ECDSA P-256,256,digital_signature,IoT Device Identity,Medium,5,Medium,Low,High,730,Planned
+RSA-2048,2048,digital_signature,Email Security / S/MIME,Medium,4,Medium,Medium,Medium,530,Planned
+Ed25519,256,digital_signature,TLS Client Authentication,Low,4,Medium,Medium,Medium,630,Planned
+RSA-4096,4096,digital_signature,Document Signing,Medium,5,Low,Medium,Low,930,Planned
+X25519,256,key_establishment,IoT Device Identity,Low,4,Low,Low,High,830,Planned
+ML-DSA-44,1312,digital_signature,TLS/HTTPS Server Authentication,High,7,High,High,Low,395,Monitor
+ML-DSA-65,1952,digital_signature,Certificate Authority (CA),Critical,17,Critical,High,Low,1830,Monitor
+ML-DSA-87,2592,digital_signature,Code Signing,Critical,12,Critical,High,Low,760,Monitor
+ML-KEM-768,1184,key_establishment,TLS/HTTPS Server Authentication,High,12,High,High,Low,395,Monitor
+ML-KEM-1024,1568,key_establishment,VPN / Secure Communication,Critical,12,Critical,High,Low,395,Monitor
+RSA-1024,1024,digital_signature,Certificate Authority (CA),Critical,15,Critical,Medium,High,135,Immediate
+RSA-2048,2048,digital_signature,Certificate Authority (CA),Critical,15,Critical,Medium,High,165,Immediate
+RSA-2048,2048,digital_signature,TLS/HTTPS Server Authentication,Critical,10,Critical,High,Medium,40,Immediate
+ECDSA P-256,256,digital_signature,Enterprise PKI,Critical,12,Critical,Medium,High,90,Immediate
+RSA-2048,2048,digital_signature,Code Signing,Critical,15,Critical,High,Medium,225,Immediate
+RSA-2048,2048,digital_signature,TLS/HTTPS Server Authentication,High,5,High,High,Medium,245,High Priority
+ECDSA P-256,256,digital_signature,VPN / Secure Communication,High,7,High,High,Medium,345,High Priority
+RSA-3072,3072,digital_signature,Document Signing,High,8,High,Medium,Medium,445,High Priority
+X25519,256,key_establishment,TLS/HTTPS Server Authentication,High,5,High,High,Low,295,High Priority
+ECDSA P-384,384,digital_signature,TLS Client Authentication,High,6,High,Medium,High,410,High Priority
+ECDSA P-256,256,digital_signature,IoT Device Identity,Medium,3,Medium,Low,High,745,Planned
+RSA-2048,2048,digital_signature,Email Security / S/MIME,Medium,2,Medium,Medium,Medium,545,Planned
+Ed25519,256,digital_signature,TLS Client Authentication,Low,2,Medium,Medium,Medium,645,Planned
+RSA-4096,4096,digital_signature,Document Signing,Medium,3,Low,Medium,Low,945,Planned
+X25519,256,key_establishment,IoT Device Identity,Low,2,Low,Low,High,845,Planned
+ML-DSA-44,1312,digital_signature,TLS/HTTPS Server Authentication,High,5,High,High,Low,410,Monitor
+ML-DSA-65,1952,digital_signature,Certificate Authority (CA),Critical,15,Critical,High,Low,1845,Monitor
+ML-DSA-87,2592,digital_signature,Code Signing,Critical,10,Critical,High,Low,775,Monitor
+ML-KEM-768,1184,key_establishment,TLS/HTTPS Server Authentication,High,10,High,High,Low,410,Monitor
+ML-KEM-1024,1568,key_establishment,VPN / Secure Communication,Critical,10,Critical,High,Low,410,Monitor
+RSA-1024,1024,digital_signature,Certificate Authority (CA),Critical,16,Critical,Medium,High,150,Immediate
+RSA-2048,2048,digital_signature,Certificate Authority (CA),Critical,16,Critical,Medium,High,180,Immediate
+RSA-2048,2048,digital_signature,TLS/HTTPS Server Authentication,Critical,11,Critical,High,Medium,55,Immediate
+ECDSA P-256,256,digital_signature,Enterprise PKI,Critical,13,Critical,Medium,High,105,Immediate
+RSA-2048,2048,digital_signature,Code Signing,Critical,16,Critical,High,Medium,240,Immediate
+RSA-2048,2048,digital_signature,TLS/HTTPS Server Authentication,High,6,High,High,Medium,260,High Priority
+ECDSA P-256,256,digital_signature,VPN / Secure Communication,High,8,High,High,Medium,360,High Priority
+RSA-3072,3072,digital_signature,Document Signing,High,9,High,Medium,Medium,460,High Priority
+X25519,256,key_establishment,TLS/HTTPS Server Authentication,High,6,High,High,Low,310,High Priority
+ECDSA P-384,384,digital_signature,TLS Client Authentication,High,7,High,Medium,High,425,High Priority
+ECDSA P-256,256,digital_signature,IoT Device Identity,Medium,4,Medium,Low,High,760,Planned
+RSA-2048,2048,digital_signature,Email Security / S/MIME,Medium,3,Medium,Medium,Medium,560,Planned
+Ed25519,256,digital_signature,TLS Client Authentication,Low,3,Medium,Medium,Medium,660,Planned
+RSA-4096,4096,digital_signature,Document Signing,Medium,4,Low,Medium,Low,960,Planned
+X25519,256,key_establishment,IoT Device Identity,Low,3,Low,Low,High,860,Planned
+ML-DSA-44,1312,digital_signature,TLS/HTTPS Server Authentication,High,6,High,High,Low,425,Monitor
+ML-DSA-65,1952,digital_signature,Certificate Authority (CA),Critical,16,Critical,High,Low,1860,Monitor
+ML-DSA-87,2592,digital_signature,Code Signing,Critical,11,Critical,High,Low,790,Monitor
+ML-KEM-768,1184,key_establishment,TLS/HTTPS Server Authentication,High,11,High,High,Low,425,Monitor
+ML-KEM-1024,1568,key_establishment,VPN / Secure Communication,Critical,11,Critical,High,Low,425,Monitor
+RSA-1024,1024,digital_signature,Certificate Authority (CA),Critical,17,Critical,Medium,High,165,Immediate
+RSA-2048,2048,digital_signature,Certificate Authority (CA),Critical,17,Critical,Medium,High,195,Immediate
+RSA-2048,2048,digital_signature,TLS/HTTPS Server Authentication,Critical,12,Critical,High,Medium,70,Immediate
+ECDSA P-256,256,digital_signature,Enterprise PKI,Critical,14,Critical,Medium,High,120,Immediate
+RSA-2048,2048,digital_signature,Code Signing,Critical,17,Critical,High,Medium,255,Immediate
+RSA-2048,2048,digital_signature,TLS/HTTPS Server Authentication,High,7,High,High,Medium,275,High Priority
+ECDSA P-256,256,digital_signature,VPN / Secure Communication,High,9,High,High,Medium,375,High Priority
+RSA-3072,3072,digital_signature,Document Signing,High,10,High,Medium,Medium,475,High Priority
+X25519,256,key_establishment,TLS/HTTPS Server Authentication,High,7,High,High,Low,325,High Priority
+ECDSA P-384,384,digital_signature,TLS Client Authentication,High,8,High,Medium,High,440,High Priority
+ECDSA P-256,256,digital_signature,IoT Device Identity,Medium,5,Medium,Low,High,775,Planned
+RSA-2048,2048,digital_signature,Email Security / S/MIME,Medium,4,Medium,Medium,Medium,575,Planned
+Ed25519,256,digital_signature,TLS Client Authentication,Low,4,Medium,Medium,Medium,675,Planned
+RSA-4096,4096,digital_signature,Document Signing,Medium,5,Low,Medium,Low,975,Planned
+X25519,256,key_establishment,IoT Device Identity,Low,4,Low,Low,High,875,Planned
+ML-DSA-44,1312,digital_signature,TLS/HTTPS Server Authentication,High,7,High,High,Low,440,Monitor
+ML-DSA-65,1952,digital_signature,Certificate Authority (CA),Critical,17,Critical,High,Low,1875,Monitor
+ML-DSA-87,2592,digital_signature,Code Signing,Critical,12,Critical,High,Low,805,Monitor
+ML-KEM-768,1184,key_establishment,TLS/HTTPS Server Authentication,High,12,High,High,Low,440,Monitor
+ML-KEM-1024,1568,key_establishment,VPN / Secure Communication,Critical,12,Critical,High,Low,440,Monitor

@@ -1,85 +1,156 @@
 import React from 'react';
 import {
-  LayoutDashboard, KeyRound, Building2, FileCheck, FileSignature,
-  Atom, Shield, ShieldAlert, Gauge, FlaskConical, BarChart3, FileDown,
-  Settings, ChevronRight
+  LayoutDashboard, UploadCloud, PlayCircle, ShieldAlert, FileCheck, GitBranch,
+  GitCompare, BookOpen, Cpu, Layers, Sparkles, Map, History, FileDown,
+  User, Lock, Settings, Info, KeyRound, Atom, Gauge, LogOut, Shield, X
 } from 'lucide-react';
+import { AuthUser } from '../../services/quantumshieldApi';
 
 interface SidebarProps {
   currentTab: string;
   onSelectTab: (tab: string) => void;
+  user: AuthUser | null;
+  onLogout: () => void;
+  mobileOpen: boolean;
+  onCloseMobile: () => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onSelectTab }) => {
-  const navItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, category: 'Core' },
-    { id: 'classical', label: 'Classical PKI', icon: KeyRound, category: 'PKI Infrastructure' },
-    { id: 'ca', label: 'Certificate Authority', icon: Building2, category: 'PKI Infrastructure' },
-    { id: 'cert-manager', label: 'Certificate Manager', icon: FileCheck, category: 'PKI Infrastructure' },
-    { id: 'signatures', label: 'Digital Signature', icon: FileSignature, category: 'Operations' },
-    { id: 'pqc', label: 'Post-Quantum (ML-DSA)', icon: Atom, category: 'Post-Quantum' },
-    { id: 'attacks', label: 'Attack Simulation', icon: ShieldAlert, category: 'Evaluation' },
-    { id: 'benchmark', label: 'Benchmarking', icon: Gauge, category: 'Evaluation' },
-    { id: 'experiments', label: 'Research Experiments', icon: FlaskConical, category: 'Research' },
-    { id: 'analytics', label: 'Analytics & Comparison', icon: BarChart3, category: 'Research' },
-    { id: 'reports', label: 'Reports & Export', icon: FileDown, category: 'Research' },
-    { id: 'settings', label: 'Settings & Environment', icon: Settings, category: 'System' },
+export const Sidebar: React.FC<SidebarProps> = ({
+  currentTab,
+  onSelectTab,
+  user,
+  onLogout,
+  mobileOpen,
+  onCloseMobile,
+}) => {
+  const navGroups = [
+    {
+      title: 'Assessment Workflow',
+      items: [
+        { id: 'dashboard', label: 'Main Dashboard', icon: LayoutDashboard },
+        { id: 'upload', label: 'PKI Artifact Upload', icon: UploadCloud },
+        { id: 'process', label: 'Assessment Processing', icon: PlayCircle },
+        { id: 'results', label: 'Assessment Results', icon: ShieldAlert },
+        { id: 'cert-details', label: 'Certificate Details', icon: FileCheck },
+        { id: 'chain-explorer', label: 'Chain Explorer', icon: GitBranch },
+        { id: 'history', label: 'Assessment History', icon: History },
+      ],
+    },
+    {
+      title: 'PQC & Migration',
+      items: [
+        { id: 'comparison', label: 'Algorithm Comparison', icon: GitCompare },
+        { id: 'evidence', label: 'Research & Benchmarks', icon: BookOpen },
+        { id: 'suitability', label: 'Application Suitability', icon: Cpu },
+        { id: 'hybrid', label: 'Hybrid Assessment', icon: Layers },
+        { id: 'recommendations', label: 'Migration Recommendations', icon: Sparkles },
+        { id: 'roadmap', label: 'Migration Roadmap', icon: Map },
+        { id: 'report-center', label: 'Report Center', icon: FileDown },
+      ],
+    },
+    {
+      title: 'Live Crypto Lab',
+      items: [
+        { id: 'classical', label: 'Classical PKI Lab', icon: KeyRound },
+        { id: 'pqc', label: 'ML-DSA-44 Lab', icon: Atom },
+        { id: 'benchmark', label: 'Live Benchmarking', icon: Gauge },
+      ],
+    },
+    {
+      title: 'Account & Governance',
+      items: [
+        { id: 'profile', label: 'User Profile', icon: User },
+        ...(user?.role === 'Administrator' || user?.role === 'Researcher'
+          ? [{ id: 'admin', label: 'Admin & ML Studio', icon: Lock }]
+          : []),
+        { id: 'system-settings', label: 'System Settings', icon: Settings },
+        { id: 'about', label: 'About QuantumShield', icon: Info },
+      ],
+    },
   ];
 
-  return (
-    <aside className="w-64 flex-shrink-0 border-r border-slate-800 bg-[#090E1A] flex flex-col justify-between h-screen sticky top-0">
-      <div>
-        {/* Brand / Title Header */}
-        <div className="p-5 border-b border-slate-800/80">
+  const handleSelect = (id: string) => {
+    onSelectTab(id);
+    onCloseMobile();
+  };
+
+  const content = (
+    <aside className="w-64 flex-shrink-0 border-r border-slate-800 bg-[#090E1A] flex flex-col justify-between h-screen">
+      <div className="flex flex-col min-h-0 flex-1">
+        <div className="p-4 border-b border-slate-800/80 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-cyan-600 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
-              <Shield className="h-5 w-5 text-white animate-pulse" />
+              <Shield className="h-5 w-5 text-white" />
             </div>
             <div>
               <h1 className="font-bold text-sm tracking-wide text-white flex items-center gap-1.5">
-                QuantumShield <span className="text-[10px] bg-cyan-500/20 text-cyan-400 font-mono px-1.5 py-0.2 rounded border border-cyan-500/30">FIPS 204</span>
+                QuantumShield
+                <span className="text-[10px] bg-cyan-500/20 text-cyan-400 font-mono px-1.5 rounded border border-cyan-500/30">v2</span>
               </h1>
-              <p className="text-[11px] text-slate-400 font-medium">Evaluation Platform</p>
+              <p className="text-[10px] text-slate-400">PKI & PQC Migration</p>
             </div>
           </div>
+          <button onClick={onCloseMobile} className="lg:hidden text-slate-400 hover:text-white">
+            <X className="h-5 w-5" />
+          </button>
         </div>
 
-        {/* Navigation list */}
-        <nav className="p-3 space-y-1 overflow-y-auto max-h-[calc(100vh-140px)]">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = currentTab === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => onSelectTab(item.id)}
-                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-medium transition-all duration-150 ${
-                  isActive
-                    ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/25 shadow-sm shadow-cyan-500/5 font-semibold'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <Icon className={`h-4 w-4 ${isActive ? 'text-cyan-400' : 'text-slate-500'}`} />
-                  <span>{item.label}</span>
-                </div>
-                {isActive && <ChevronRight className="h-3.5 w-3.5 text-cyan-400" />}
-              </button>
-            );
-          })}
+        <nav className="p-3 space-y-4 overflow-y-auto flex-1">
+          {navGroups.map((group) => (
+            <div key={group.title}>
+              <div className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                {group.title}
+              </div>
+              <div className="space-y-0.5">
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+                  const active = currentTab === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => handleSelect(item.id)}
+                      className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-all ${
+                        active
+                          ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'
+                          : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                      }`}
+                    >
+                      <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-cyan-400' : 'text-slate-500'}`} />
+                      <span className="truncate">{item.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
       </div>
 
-      {/* Footer Info */}
-      <div className="p-4 border-t border-slate-800/80 bg-slate-950/40">
-        <div className="flex items-center justify-between text-[11px] text-slate-400">
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-            Live Crypto Engine
-          </span>
-          <span className="font-mono text-slate-400">v1.0-Thesis</span>
+      <div className="p-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <div className="text-xs font-medium text-white truncate">{user?.username || 'Guest'}</div>
+          <div className="text-[10px] text-cyan-400 truncate">{user?.role}</div>
         </div>
+        <button
+          onClick={onLogout}
+          title="Sign Out"
+          className="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+        >
+          <LogOut className="h-4 w-4" />
+        </button>
       </div>
     </aside>
+  );
+
+  return (
+    <>
+      <div className="hidden lg:block sticky top-0 h-screen">{content}</div>
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div className="fixed inset-0 bg-black/60" onClick={onCloseMobile} />
+          <div className="relative z-10">{content}</div>
+        </div>
+      )}
+    </>
   );
 };
